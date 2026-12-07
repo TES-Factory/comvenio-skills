@@ -129,6 +129,9 @@ for (const name of listArticles().sort()) {
         }
         // Indentation and the list marker (- or *) are tolerated.
         if (/Noch keine Action/.test(line)) declaredEmpty = true;
+        // The hint "Felder und Werte: `comvenio action call cai.schema.02…`" (CLI docs since
+        // 58b7c1a) points to the schema action of the topic; it is no action line of its own.
+        if (/^\s*[-*]\s+(Felder und Werte|Fields and values):/.test(line)) return;
         const entry = line.match(/^\s*[-*]\s+`(cai\.[^`]+)`\s+—\s+(.+?)\s+\((.+?)\)(?:\s+·\s+Scopes:\s+(.+?))?\s*$/);
         if (!entry) {
           // A line that names an action but does not parse would silently drop

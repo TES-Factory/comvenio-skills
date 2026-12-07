@@ -137,6 +137,13 @@ const syncCases = [
     written: ["cai.club.03.settings", "cai.club.10.department_delete"],
   },
   {
+    name: "Hinweiszeile „Felder und Werte“ ist keine Action-Zeile",
+    caseName: "sync-felder-hinweis",
+    exitCode: 0,
+    expect: [],
+    written: ["cai.club.03.settings", "cai.club.10.department_delete"],
+  },
+  {
     name: "K1-4 Themenartikel ohne generierten Abschnitt",
     caseName: "sync-ohne-block",
     exitCode: 2,
