@@ -1,9 +1,9 @@
 {
   "quelle": "comvenio-cli docs/*.md, Abschnitt „Befehle und Actions“",
   "quelle_ref": "origin/main",
-  "quelle_commit": "3028118d608e023a8286338de9fe8da90d0f2302",
-  "erzeugt_am": "2026-09-29",
-  "anzahl": 378,
+  "quelle_commit": "9f8434502c9c0a65ec76795d788a4a277f9bd20a",
+  "erzeugt_am": "2026-12-07",
+  "anzahl": 444,
   "actions": [
     {
       "id": "cai.booking.01.list",
@@ -193,6 +193,20 @@
       "artikel": "docs/buchungen-objekte.md"
     },
     {
+      "id": "cai.chronicle.01.backfill",
+      "bereich": "chronicle",
+      "teilaktionen": [
+        "chronicle backfill"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "admin.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
       "id": "cai.club.02.update",
       "bereich": "club",
       "teilaktionen": [
@@ -345,6 +359,284 @@
         "club.read"
       ],
       "artikel": "docs/wochenvorschau.md"
+    },
+    {
+      "id": "cai.club.13.forum_board_list",
+      "bereich": "club",
+      "teilaktionen": [
+        "forum-board-list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.14.forum_thread_list",
+      "bereich": "club",
+      "teilaktionen": [
+        "forum-thread-list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.15.font_upload",
+      "bereich": "club",
+      "teilaktionen": [
+        "font-upload"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.read",
+        "admin.write",
+        "files.import",
+        "files.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.16.automation_list",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.17.automation_options",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-options"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.18.automation_show",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-show"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.19.automation_runs",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-runs"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.20.automation_create",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-create"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.21.automation_update",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-update"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.22.automation_pause",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-pause"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.23.automation_resume",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-resume"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.24.automation_run",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-run"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.25.automation_delete",
+      "bereich": "club",
+      "teilaktionen": [
+        "automation-delete"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.community.01.show",
+      "bereich": "community",
+      "teilaktionen": [
+        "private",
+        "public"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read",
+        "public.read"
+      ],
+      "artikel": "docs/homepage.md"
+    },
+    {
+      "id": "cai.community.02.preview",
+      "bereich": "community",
+      "teilaktionen": [
+        "preview"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/homepage.md"
+    },
+    {
+      "id": "cai.community.03.apply",
+      "bereich": "community",
+      "teilaktionen": [
+        "apply"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/homepage.md"
+    },
+    {
+      "id": "cai.community.04.screenshot",
+      "bereich": "community",
+      "teilaktionen": [
+        "screenshot"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/homepage.md"
+    },
+    {
+      "id": "cai.community.05.design",
+      "bereich": "community",
+      "teilaktionen": [
+        "show",
+        "update"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.read",
+        "club.write"
+      ],
+      "artikel": "docs/homepage.md"
+    },
+    {
+      "id": "cai.community.06.club_page",
+      "bereich": "community",
+      "teilaktionen": [
+        "show",
+        "create",
+        "publish"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.read",
+        "club.write"
+      ],
+      "artikel": "docs/homepage.md"
     },
     {
       "id": "cai.data.01.list",
@@ -960,7 +1252,8 @@
         "materialize",
         "materialize_next",
         "promote_recurring",
-        "promote_yearly"
+        "promote_yearly",
+        "assign_series"
       ],
       "risiko": [
         "lesen",
@@ -1404,6 +1697,92 @@
         "event.write"
       ],
       "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.29.guest_club_list_invite_resend_update_cancel_respond",
+      "bereich": "event",
+      "teilaktionen": [
+        "list",
+        "invite",
+        "resend",
+        "update",
+        "cancel",
+        "respond"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.30.parade_get_set_export",
+      "bereich": "event",
+      "teilaktionen": [
+        "get",
+        "set",
+        "export"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.31.festival_kinds_profile_template_apply",
+      "bereich": "event",
+      "teilaktionen": [
+        "kinds",
+        "profile",
+        "template_apply"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.feedback.01.create",
+      "bereich": "feedback",
+      "teilaktionen": [
+        "feedback create"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.feedback.02.list",
+      "bereich": "feedback",
+      "teilaktionen": [
+        "feedback list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
     },
     {
       "id": "cai.finance.01.plan_list",
@@ -2114,6 +2493,218 @@
       "artikel": "docs/finanzen.md"
     },
     {
+      "id": "cai.finance.40.crypto",
+      "bereich": "finance",
+      "teilaktionen": [
+        "status",
+        "devices",
+        "device_register",
+        "device_revoke",
+        "grant_mine",
+        "unlock"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "finance.read",
+        "finance.write"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.finance.41.receipt_upload",
+      "bereich": "finance",
+      "teilaktionen": [
+        "upload"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "finance.write",
+        "files.import",
+        "files.write"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.finance.42.tax_profile",
+      "bereich": "finance",
+      "teilaktionen": [
+        "list",
+        "show",
+        "set",
+        "recalculate"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "finance.read",
+        "finance.write"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.finance.43.tax_values",
+      "bereich": "finance",
+      "teilaktionen": [
+        "list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.follow.01.request",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow request"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.02.unfollow",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow unfollow"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.03.status",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow status"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.04.requests",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow requests"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.05.requests_sent",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow requests-sent"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.06.accept",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow accept"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.07.reject",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow reject"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.08.follower_remove",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow follower-remove"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.09.followers",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow followers"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.follow.10.following",
+      "bereich": "follow",
+      "teilaktionen": [
+        "follow following"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
       "id": "cai.homepage.01.preview",
       "bereich": "homepage",
       "teilaktionen": [
@@ -2162,6 +2753,20 @@
       "bereich": "homepage",
       "teilaktionen": [
         "screenshot"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/homepage.md"
+    },
+    {
+      "id": "cai.homepage.05.convert",
+      "bereich": "homepage",
+      "teilaktionen": [
+        "convert"
       ],
       "risiko": [
         "lesen"
@@ -2455,7 +3060,8 @@
         "start",
         "complete",
         "skip",
-        "approve"
+        "approve",
+        "next"
       ],
       "risiko": [
         "lesen",
@@ -3211,6 +3817,20 @@
       "artikel": "docs/vereinsnews.md"
     },
     {
+      "id": "cai.notification.01.inbox",
+      "bereich": "notification",
+      "teilaktionen": [
+        "notification inbox"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
       "id": "cai.object.01.list",
       "bereich": "object",
       "teilaktionen": [
@@ -3366,6 +3986,48 @@
         "object.write"
       ],
       "artikel": "docs/buchungen-objekte.md"
+    },
+    {
+      "id": "cai.persona.01.create",
+      "bereich": "persona",
+      "teilaktionen": [
+        "persona create"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.persona.02.list",
+      "bereich": "persona",
+      "teilaktionen": [
+        "persona list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.persona.03.delete",
+      "bereich": "persona",
+      "teilaktionen": [
+        "persona delete"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
     },
     {
       "id": "cai.plan.01.list",
@@ -3574,6 +4236,64 @@
       "artikel": "docs/veranstaltungen.md"
     },
     {
+      "id": "cai.profile.01.show",
+      "bereich": "profile",
+      "teilaktionen": [
+        "profile show"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.profile.02.design_update",
+      "bereich": "profile",
+      "teilaktionen": [
+        "profile design"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.profile.03.header_upload",
+      "bereich": "profile",
+      "teilaktionen": [
+        "profile header-upload"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "club.write",
+        "files.import",
+        "files.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.profile.04.header_remove",
+      "bereich": "profile",
+      "teilaktionen": [
+        "profile header-remove"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
       "id": "cai.recipe.01.create",
       "bereich": "recipe",
       "teilaktionen": [
@@ -3748,7 +4468,7 @@
         "permission set"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
         "admin.write"
@@ -3776,7 +4496,7 @@
         "assign"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
         "admin.write"
@@ -4103,10 +4823,10 @@
         "activate"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "supply.write"
+        "club.write"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4117,10 +4837,10 @@
         "add"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "supply.write"
+        "club.write"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4134,7 +4854,7 @@
         "lesen"
       ],
       "scopes": [
-        "supply.read"
+        "club.read"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4148,7 +4868,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "supply.write"
+        "club.write"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4159,10 +4879,10 @@
         "create"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "supply.write"
+        "club.write"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4173,10 +4893,10 @@
         "deactivate"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "supply.write"
+        "club.write"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4187,10 +4907,10 @@
         "update"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "supply.write"
+        "club.write"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4204,7 +4924,7 @@
         "lesen"
       ],
       "scopes": [
-        "supply.read"
+        "club.read"
       ],
       "artikel": "docs/speisekarten.md"
     },
@@ -4566,7 +5286,8 @@
         "lesen"
       ],
       "scopes": [
-        "task.read"
+        "task.read",
+        "club.read"
       ],
       "artikel": "docs/aufgaben.md"
     },
@@ -4774,7 +5495,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "task.read",
+        "club.read",
         "task.write"
       ],
       "artikel": "docs/aufgaben.md"
@@ -4814,10 +5535,10 @@
         "create"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4828,10 +5549,10 @@
         "update"
       ],
       "risiko": [
-        "ändern"
+        "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4915,7 +5636,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4929,7 +5650,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4943,7 +5664,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4971,7 +5692,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4985,7 +5706,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -4999,7 +5720,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -5013,7 +5734,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -5041,7 +5762,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -5055,7 +5776,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -5069,7 +5790,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -5097,7 +5818,7 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
-        "admin.write"
+        "club.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
     },
@@ -5307,6 +6028,48 @@
         "ändern mit Bestätigung"
       ],
       "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/mitglieder-teams.md"
+    },
+    {
+      "id": "cai.teams.32.termin_update",
+      "bereich": "team",
+      "teilaktionen": [
+        "termin update"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/mitglieder-teams.md"
+    },
+    {
+      "id": "cai.teams.33.sync_duplicates",
+      "bereich": "team",
+      "teilaktionen": [
+        "sync duplicates"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/mitglieder-teams.md"
+    },
+    {
+      "id": "cai.teams.34.sync_duplicates_cleanup",
+      "bereich": "team",
+      "teilaktionen": [
+        "sync duplicates remove"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
         "admin.write"
       ],
       "artikel": "docs/mitglieder-teams.md"
@@ -5353,7 +6116,7 @@
       "scopes": [
         "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.02.series_show",
@@ -5367,7 +6130,7 @@
       "scopes": [
         "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.03.series_create",
@@ -5381,7 +6144,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.04.series_update",
@@ -5395,7 +6158,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.05.series_delete",
@@ -5409,7 +6172,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.06.execution_create",
@@ -5423,7 +6186,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.07.execution_link",
@@ -5437,7 +6200,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.08.list",
@@ -5451,7 +6214,7 @@
       "scopes": [
         "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.09.show",
@@ -5465,7 +6228,7 @@
       "scopes": [
         "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.10.update",
@@ -5479,7 +6242,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.11.delete",
@@ -5493,7 +6256,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.12.status",
@@ -5507,7 +6270,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.13.participants",
@@ -5521,7 +6284,7 @@
       "scopes": [
         "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.14.mannschaft",
@@ -5535,7 +6298,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.15.participant",
@@ -5549,7 +6312,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.16.participant_withdraw",
@@ -5563,7 +6326,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.17.participant_reinstate",
@@ -5577,7 +6340,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.18.participant_remove",
@@ -5591,7 +6354,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.19.start",
@@ -5605,7 +6368,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.20.matches",
@@ -5614,12 +6377,12 @@
         "list"
       ],
       "risiko": [
-        "ändern"
+        "lesen"
       ],
       "scopes": [
-        "event.write"
+        "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.21.matches_clear",
@@ -5633,7 +6396,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.22.reset",
@@ -5647,7 +6410,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.23.redraw",
@@ -5661,7 +6424,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.24.standings",
@@ -5675,7 +6438,7 @@
       "scopes": [
         "event.read"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.25.preview",
@@ -5690,7 +6453,7 @@
         "event.read",
         "files.export"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.26.draw",
@@ -5704,7 +6467,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.27.draw_confirm",
@@ -5718,7 +6481,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.28.schedule_generate",
@@ -5732,7 +6495,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.29.match_schedule",
@@ -5746,7 +6509,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.30.match_delete",
@@ -5760,7 +6523,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.31.match_result",
@@ -5774,7 +6537,7 @@
       "scopes": [
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.tournament.32.deadline",
@@ -5792,7 +6555,300 @@
         "event.read",
         "event.write"
       ],
-      "artikel": "docs/turniere.md"
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.01.presets",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "event.read"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.02.series",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "list",
+        "show",
+        "create"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.03.tournament",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "list",
+        "show",
+        "create",
+        "update",
+        "delete"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.04.entries",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "add",
+        "update",
+        "withdraw",
+        "reinstate"
+      ],
+      "risiko": [
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.05.control",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "open",
+        "draft",
+        "start",
+        "next_round",
+        "finish",
+        "cancel",
+        "reset"
+      ],
+      "risiko": [
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.06.pairings",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "set"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.07.games",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "event.read"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.08.result",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "set",
+        "confirm",
+        "table_set",
+        "table_confirm",
+        "claim",
+        "release",
+        "table_claim",
+        "table_release"
+      ],
+      "risiko": [
+        "ändern"
+      ],
+      "scopes": [
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.09.evaluate",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "standings",
+        "summary"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "event.read"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.10.scoresheet",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "create",
+        "show",
+        "entry",
+        "list"
+      ],
+      "risiko": [
+        "ändern",
+        "lesen"
+      ],
+      "scopes": [
+        "event.write",
+        "event.read"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.11.registration",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "status",
+        "configure",
+        "list",
+        "pair",
+        "remove_solo",
+        "register",
+        "mine",
+        "invite",
+        "accept",
+        "withdraw",
+        "invitations_create",
+        "invitations_list",
+        "invitation_revoke"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.12.play",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "games",
+        "standings",
+        "claim",
+        "release",
+        "set",
+        "sheet_create",
+        "sheet_entry",
+        "sheet_list",
+        "matches",
+        "bracket",
+        "groups",
+        "match_set",
+        "match_confirm",
+        "match_dispute"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.13.competitions",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "list",
+        "create",
+        "update",
+        "delete"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.14.tennis_draw",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "seeds_list",
+        "seeds_set",
+        "byes_set",
+        "groups_set",
+        "bracket"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.15.matches",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "list",
+        "groups",
+        "set",
+        "confirm",
+        "patch"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
     },
     {
       "id": "cai.verify.01.url",
