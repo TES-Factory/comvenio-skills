@@ -1,0 +1,117 @@
+{
+  "operation": "set",
+  "event_id": "<event-id>",
+  "create": true,
+  "mode": "studio",
+  "html": "<main class=\"fest\">\n  <header class=\"fest-kopf\">\n    <p class=\"fest-jubel\" data-slot=\"jubilaeum\"><img class=\"fest-wappen\" data-bild=\"logo\"><span data-wenn=\"anniversary_years\"><span class=\"fest-zahl\" data-field=\"anniversary_years\"></span> Jahre</span></p>\n    <h1 class=\"fest-titel\" data-slot=\"titel\"></h1>\n    <p class=\"fest-motto\" data-slot=\"motto\" data-wenn=\"motto\" data-field=\"motto\"></p>\n    <p class=\"fest-wann\" data-slot=\"wann\"><time data-field=\"start\" data-format=\"datum-lang\"></time> · <span data-field=\"location\"></span></p>\n    <a class=\"fest-knopf\" data-slot=\"knopf\"></a>\n  </header>\n\n  <section class=\"fest-teil\" aria-label=\"Programm\">\n    <h2 class=\"fest-h\" data-slot=\"h-programm\"></h2>\n    <ol class=\"fest-liste\" data-slot=\"programm\">\n      <li class=\"fest-punkt\" data-repeat>\n        <p class=\"fest-zeit\"><time data-field=\"start\" data-format=\"wochentag-kurz\"></time> <time data-field=\"start\" data-format=\"uhrzeit\"></time></p>\n        <div>\n          <p class=\"fest-name\" data-field=\"title\"></p>\n          <p data-wenn=\"description\" data-field=\"description\"></p>\n          <p class=\"fest-klein\" data-wenn=\"area\" data-field=\"area\"></p>\n        </div>\n      </li>\n      <li class=\"fest-leer\" data-leer>Das Programm folgt.</li>\n    </ol>\n  </section>\n\n  <section class=\"fest-teil\" id=\"anmeldung\" aria-label=\"Anmeldung\" data-slot=\"anmeldung\"></section>\n\n  <section class=\"fest-teil\" aria-label=\"Gastvereine\">\n    <h2 class=\"fest-h\" data-slot=\"h-gaeste\"></h2>\n    <div class=\"fest-raster\" data-slot=\"gaeste\">\n      <article class=\"fest-karte\" aria-label=\"Gastverein\" data-repeat>\n        <img class=\"fest-logo\" data-bild=\"logo\">\n        <p class=\"fest-klein\" data-wenn=\"logo_credit\" data-field=\"logo_credit\"></p>\n        <p class=\"fest-name\" data-field=\"name\"></p>\n      </article>\n      <p class=\"fest-leer\" data-leer>Die Gastvereine stehen bald fest.</p>\n    </div>\n  </section>\n\n  <section class=\"fest-teil\" aria-label=\"Anreise\">\n    <h2 class=\"fest-h\" data-slot=\"h-anreise\"></h2>\n    <div class=\"fest-karte\" data-slot=\"anreise\">\n      <p class=\"fest-name\" data-field=\"address\"></p>\n      <p data-wenn=\"directions\" data-field=\"directions\"></p>\n      <p data-wenn=\"parking\">Parken: <span data-field=\"parking\"></span></p>\n      <p data-wenn=\"accessibility\">Barrierefrei: <span data-field=\"accessibility\"></span></p>\n    </div>\n  </section>\n\n  <section class=\"fest-teil\" aria-label=\"Fragen und Antworten\">\n    <h2 class=\"fest-h\" data-slot=\"h-fragen\"></h2>\n    <div data-slot=\"fragen\">\n      <article class=\"fest-karte\" aria-label=\"Frage\" data-repeat>\n        <p class=\"fest-name\" data-field=\"question\"></p>\n        <p data-field=\"answer\"></p>\n      </article>\n      <p class=\"fest-leer\" data-leer>Noch keine Fragen.</p>\n    </div>\n  </section>\n\n  <section class=\"fest-teil\" aria-label=\"Ansprechpartner\" data-slot=\"kontakte\"></section>\n\n  <section class=\"fest-teil\" aria-label=\"Sponsoren\">\n    <h2 class=\"fest-h\" data-slot=\"h-sponsoren\"></h2>\n    <div class=\"fest-raster\" data-slot=\"sponsoren\">\n      <article class=\"fest-karte\" aria-label=\"Sponsor\" data-repeat>\n        <img class=\"fest-logo\" data-bild=\"logo\">\n        <p class=\"fest-name\" data-field=\"name\"></p>\n        <a class=\"fest-link\" data-wenn=\"website\" data-link=\"website\">Zur Website</a>\n      </article>\n      <p class=\"fest-leer\" data-leer>Hier ist noch Platz für Sponsoren.</p>\n    </div>\n  </section>\n</main>",
+  "css": "@keyframes fest-auf{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:none}}\n.fest{max-width:64rem;margin:0 auto;padding:1rem 1rem 4rem;color:#1d2433}\n.fest-kopf{background:#173a2b;color:#fff8e7;border-radius:1rem;padding:2.5rem 1.25rem;margin-bottom:2.5rem;text-align:center}\n.fest-jubel{margin:0 0 1rem}\n.fest-wappen{display:block;max-width:6rem;height:auto;margin:0 auto 1rem}\n.fest-wappen[hidden],.fest-logo[hidden]{display:none}\n.fest-zahl{display:block;font-size:clamp(4rem,16vw,8rem);line-height:1;font-weight:800;color:#f0c75e;animation:fest-auf 1s ease-out}\n.fest-titel{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:0 0 .75rem}\n.fest-motto,.fest-wann{margin:0 0 .75rem}\n.fest-knopf{display:inline-block;margin-top:.5rem;padding:.8rem 1.6rem;border-radius:.6rem;background:#f0c75e;color:#173a2b;font-weight:700;text-decoration:none}\n.fest-knopf:focus-visible,.fest-link:focus-visible{outline:3px solid #0b5d3b;outline-offset:2px}\n.fest-teil{margin-bottom:2.5rem}\n.fest-h{font-size:1.5rem;margin:0 0 .75rem;color:#173a2b}\n.fest-liste{list-style:none;margin:0;padding:0}\n.fest-punkt{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding:.75rem 0;border-top:1px solid #d8d3c2}\n.fest-punkt p{margin:0}\n.fest-zeit{font-weight:700;color:#173a2b}\n.fest-karte{background:#f3f1e8;border-radius:.75rem;padding:1rem;margin-bottom:.75rem}\n.fest-karte p{margin:0 0 .35rem}\n.fest-name{font-weight:700}\n.fest-klein{font-size:.9rem;color:#4c5568}\n.fest-logo{display:block;max-width:8rem;max-height:6rem;height:auto;margin-bottom:.5rem}\n.fest-link{color:#0b5d3b;font-weight:700}\n.fest-leer{color:#4c5568;font-style:italic}\n@media (min-width:700px){.fest-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.fest-raster .fest-karte{margin-bottom:0}}",
+  "slots": {
+    "jubilaeum": {
+      "kind": "data",
+      "config": {
+        "source": "festival_head"
+      }
+    },
+    "titel": {
+      "kind": "heading",
+      "config": {
+        "text": "Gründungsfest der FF Musterdorf"
+      }
+    },
+    "motto": {
+      "kind": "data",
+      "config": {
+        "source": "festival_head"
+      }
+    },
+    "wann": {
+      "kind": "data",
+      "config": {
+        "source": "event"
+      }
+    },
+    "knopf": {
+      "kind": "link",
+      "config": {
+        "label": "Jetzt anmelden",
+        "href": "#anmeldung"
+      }
+    },
+    "h-programm": {
+      "kind": "heading",
+      "config": {
+        "text": "Programm"
+      }
+    },
+    "programm": {
+      "kind": "data",
+      "config": {
+        "source": "program",
+        "limit": 40
+      }
+    },
+    "anmeldung": {
+      "kind": "event.anmeldung",
+      "config": {
+        "title": "Anmeldung"
+      }
+    },
+    "h-gaeste": {
+      "kind": "heading",
+      "config": {
+        "text": "Unsere Gastvereine"
+      }
+    },
+    "gaeste": {
+      "kind": "data",
+      "config": {
+        "source": "guest_clubs",
+        "limit": 60
+      }
+    },
+    "h-anreise": {
+      "kind": "heading",
+      "config": {
+        "text": "So kommt ihr hin"
+      }
+    },
+    "anreise": {
+      "kind": "data",
+      "config": {
+        "source": "travel"
+      }
+    },
+    "h-fragen": {
+      "kind": "heading",
+      "config": {
+        "text": "Gut zu wissen"
+      }
+    },
+    "fragen": {
+      "kind": "data",
+      "config": {
+        "source": "faq",
+        "limit": 20
+      }
+    },
+    "kontakte": {
+      "kind": "event.kontakte",
+      "config": {
+        "title": "Ansprechpartner"
+      }
+    },
+    "h-sponsoren": {
+      "kind": "heading",
+      "config": {
+        "text": "Danke an unsere Sponsoren"
+      }
+    },
+    "sponsoren": {
+      "kind": "data",
+      "config": {
+        "source": "sponsors",
+        "limit": 30
+      }
+    }
+  }
+}
