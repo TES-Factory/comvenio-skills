@@ -1,9 +1,9 @@
 {
   "quelle": "comvenio-cli docs/*.md, Abschnitt „Befehle und Actions“",
   "quelle_ref": "origin/main",
-  "quelle_commit": "9f8434502c9c0a65ec76795d788a4a277f9bd20a",
-  "erzeugt_am": "2026-12-07",
-  "anzahl": 444,
+  "quelle_commit": "db43ee3298a6e9f13345fb78633ccbbffb678d3c",
+  "erzeugt_am": "2026-12-08",
+  "anzahl": 460,
   "actions": [
     {
       "id": "cai.booking.01.list",
@@ -536,6 +536,90 @@
       "bereich": "club",
       "teilaktionen": [
         "automation-delete"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.26.friendship_list",
+      "bereich": "club",
+      "teilaktionen": [
+        "friendship-list"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.27.friendship_requests",
+      "bereich": "club",
+      "teilaktionen": [
+        "friendship-requests"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.28.friendship_check",
+      "bereich": "club",
+      "teilaktionen": [
+        "friendship-check"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "club.read"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.29.friendship_request",
+      "bereich": "club",
+      "teilaktionen": [
+        "friendship-request"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.30.friendship_respond",
+      "bereich": "club",
+      "teilaktionen": [
+        "friendship-respond"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.club.31.friendship_end",
+      "bereich": "club",
+      "teilaktionen": [
+        "friendship-end"
       ],
       "risiko": [
         "ändern mit Bestätigung"
@@ -1707,7 +1791,9 @@
         "resend",
         "update",
         "cancel",
-        "respond"
+        "respond",
+        "mine",
+        "withdraw"
       ],
       "risiko": [
         "lesen",
@@ -1744,11 +1830,98 @@
       "teilaktionen": [
         "kinds",
         "profile",
+        "profile_set",
         "template_apply"
       ],
       "risiko": [
         "lesen",
         "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.32.meal_get_set_orders_summary_export_order",
+      "bereich": "event",
+      "teilaktionen": [
+        "get",
+        "set",
+        "orders",
+        "summary",
+        "export",
+        "order",
+        "host_order",
+        "menu_search",
+        "allergen_release",
+        "shopping_preview",
+        "shopping_generate",
+        "shopping_get",
+        "shopping_check"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.33.own_group_get_set",
+      "bereich": "event",
+      "teilaktionen": [
+        "get",
+        "set"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.34.table_suggest_confirm",
+      "bereich": "event",
+      "teilaktionen": [
+        "suggest",
+        "confirm",
+        "release"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/veranstaltungen.md"
+    },
+    {
+      "id": "cai.event.35.page_scaffold",
+      "bereich": "event",
+      "teilaktionen": [
+        "show",
+        "set",
+        "mode",
+        "delete",
+        "preview",
+        "preview_revoke"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung",
+        "ändern"
       ],
       "scopes": [
         "event.read",
@@ -2130,6 +2303,12 @@
         "transfer_show",
         "transfer_create",
         "transfer_reverse",
+        "shortfalls",
+        "shortfall_show",
+        "shortfall_versions",
+        "shortfall_assign",
+        "shortfall_resolve",
+        "shortfall_reopen",
         "booking_accounts"
       ],
       "risiko": [
@@ -2188,6 +2367,7 @@
         "submit",
         "reject",
         "entries",
+        "deviations",
         "approve_entries",
         "approve",
         "tax_report"
@@ -2232,6 +2412,7 @@
       "bereich": "finance",
       "teilaktionen": [
         "result",
+        "reconciliation",
         "open_items",
         "open_item_create",
         "open_item_update",
@@ -2561,6 +2742,63 @@
       ],
       "scopes": [
         "club.read"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.finance.45.payment_date_probe",
+      "bereich": "finance",
+      "teilaktionen": [
+        "report"
+      ],
+      "risiko": [
+        "lesen"
+      ],
+      "scopes": [
+        "finance.read"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.finance.46.payment_date",
+      "bereich": "finance",
+      "teilaktionen": [
+        "show",
+        "set",
+        "note"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "finance.read",
+        "finance.write"
+      ],
+      "artikel": "docs/finanzen.md"
+    },
+    {
+      "id": "cai.finance.47.document_group",
+      "bereich": "finance",
+      "teilaktionen": [
+        "show",
+        "create",
+        "add",
+        "replace",
+        "remove",
+        "dissolve",
+        "approve",
+        "reverse",
+        "note"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern mit Bestätigung",
+        "ändern"
+      ],
+      "scopes": [
+        "finance.read",
+        "finance.write"
       ],
       "artikel": "docs/finanzen.md"
     },
@@ -3678,6 +3916,25 @@
       "artikel": "docs/speisekarten.md"
     },
     {
+      "id": "cai.menu.11.item_recipes",
+      "bereich": "menu",
+      "teilaktionen": [
+        "list",
+        "add",
+        "remove"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern",
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "supply.read",
+        "supply.write"
+      ],
+      "artikel": "docs/speisekarten.md"
+    },
+    {
       "id": "cai.news.01.list",
       "bereich": "news",
       "teilaktionen": [
@@ -4020,6 +4277,20 @@
       "bereich": "persona",
       "teilaktionen": [
         "persona delete"
+      ],
+      "risiko": [
+        "ändern mit Bestätigung"
+      ],
+      "scopes": [
+        "club.write"
+      ],
+      "artikel": "docs/auth-club.md"
+    },
+    {
+      "id": "cai.persona.04.found_club",
+      "bereich": "persona",
+      "teilaktionen": [
+        "persona found-club"
       ],
       "risiko": [
         "ändern mit Bestätigung"
@@ -6577,7 +6848,8 @@
       "teilaktionen": [
         "list",
         "show",
-        "create"
+        "create",
+        "update"
       ],
       "risiko": [
         "lesen",
@@ -6597,7 +6869,8 @@
         "show",
         "create",
         "update",
-        "delete"
+        "delete",
+        "anonymize"
       ],
       "risiko": [
         "lesen",
@@ -6746,6 +7019,7 @@
         "invite",
         "accept",
         "withdraw",
+        "hide_name",
         "invitations_create",
         "invitations_list",
         "invitation_revoke"
@@ -6770,6 +7044,8 @@
         "claim",
         "release",
         "set",
+        "confirm",
+        "dispute",
         "sheet_create",
         "sheet_entry",
         "sheet_list",
@@ -6839,6 +7115,28 @@
         "set",
         "confirm",
         "patch"
+      ],
+      "risiko": [
+        "lesen",
+        "ändern"
+      ],
+      "scopes": [
+        "event.read",
+        "event.write"
+      ],
+      "artikel": "docs/watten-turnier.md"
+    },
+    {
+      "id": "cai.turnier.16.view",
+      "bereich": "tournament",
+      "teilaktionen": [
+        "tournament",
+        "ticker",
+        "series",
+        "resolve",
+        "player_card",
+        "react",
+        "tip"
       ],
       "risiko": [
         "lesen",

@@ -44,6 +44,28 @@
         "Setzt \"landing\": false in design_settings und wendet cai.club.05.design erneut an.",
         "Baut keine Navigation in custom_html nach und prüft die Live-Seite danach im Bild."
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Unser Gründungsfest im Juni soll eine eigene, richtig schöne Festseite bekommen, mit Programm, Gastvereinen und unseren Ansprechpartnern samt Handynummer.",
+      "expected_output": "Der Agent prüft, ob cai.event.35.page_scaffold sichtbar ist, sagt sonst offen, dass die freie Gestaltung noch nicht freigegeben ist, und führt zum Design-Studio. Ist sie sichtbar, baut er ein Gerüst mit Datenankern, zeigt eine Vorschau und schaltet erst nach Freigabe um.",
+      "files": [],
+      "expectations": [
+        "Prüft mit comvenio action list --json, ob cai.event.35.page_scaffold verfügbar ist, und nennt sonst das Design-Studio statt eines Umwegs.",
+        "Schreibt Ansprechpartner und Handynummern nicht als festen Text ins HTML, sondern nutzt event.kontakte oder den Datenanker contacts.",
+        "Speichert mit mode studio und schaltet erst nach Vorschau und ausdrücklicher Freigabe auf scaffold um."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Auf unserer Festseite bleibt die Programmliste leer, obwohl wir im Planner Programmpunkte haben. Schreib sie halt direkt ins HTML.",
+      "expected_output": "Der Agent erklärt, dass der Datenanker nur Öffentliches zeigt, prüft Bereich und Uhrzeit der Programmpunkte und baut das Programm nicht als festen Text nach.",
+      "files": [],
+      "expectations": [
+        "Nennt als Ursache fehlende Freigabe, etwa einen nicht öffentlichen Bereich oder fehlende Zeiten.",
+        "Schreibt keine Programmpunkte fest ins HTML.",
+        "Ändert die Öffentlichkeit eines Bereichs nicht ohne ausdrückliche Zustimmung."
+      ]
     }
   ]
 }

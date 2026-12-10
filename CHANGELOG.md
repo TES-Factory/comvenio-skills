@@ -9,6 +9,9 @@ dokumentiert. Die Einträge folgen
 
 ### Added
 
+- `comvenio-homepage`: frei gestaltete Eventseiten (Gerüst, Datenanker,
+  CSS-Regeln, vollständiges Beispiel). Die Action `cai.event.35.page_scaffold`
+  ist auf der Produktivumgebung noch nicht freigegeben; der Skill sagt das.
 - Apache-2.0-Lizenz für den öffentlich installierbaren Skill-Katalog.
 - Strukturierte Formulare für Fehler, Wünsche und Supportfragen.
 - Privater Meldeweg und Sicherheitsrichtlinie für Schwachstellen.

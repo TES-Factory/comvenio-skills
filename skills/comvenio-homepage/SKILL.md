@@ -3,9 +3,11 @@ name: comvenio-homepage
 description: >
   Erstellt, überarbeitet und prüft öffentliche Vereinswebsites mit dem
   Comvenio CLI. Unterstützt Inhalte, Tabs, Widgets, Vereinsfarben, Design,
-  Vorschau, responsive Qualitätsprüfung und kundeneigene Domains. Verwende
-  diesen Skill immer bei Homepage, Website, öffentlichem Auftritt, Design,
-  Vereinsdomain, DNS oder der Frage, warum eine Club-Seite nicht erreichbar ist.
+  Vorschau, responsive Qualitätsprüfung und kundeneigene Domains, dazu frei
+  gestaltete öffentliche Seiten einzelner Events (Festseite, Eventseite,
+  Jubiläumsseite). Verwende diesen Skill immer bei Homepage, Website,
+  öffentlichem Auftritt, Design, Eventseite, Vereinsdomain, DNS oder der Frage,
+  warum eine Club-Seite nicht erreichbar ist.
 ---
 
 # Comvenio Vereins-Homepage
@@ -163,6 +165,27 @@ Screenshots oder den Bericht, ohne interne Kennungen auszubreiten.
 - Sichtbare Inhalte enthalten keine technischen Erklärtexte.
 - Rechtliche Pflichtlinks bleiben sichtbar.
 - Sponsorenlinks verwenden sichere öffentliche Ziele.
+
+## Eventseiten
+
+Die öffentliche Seite eines einzelnen Events gestaltet man normalerweise in der
+Web-App (**Event → Planner → Design-Studio**). Frei gestalten lässt sie sich mit
+`cai.event.35.page_scaffold`.
+
+**Diese Action ist auf der Produktivumgebung noch nicht freigegeben** und läuft
+zurzeit nur auf der Testumgebung von Comvenio. Prüfe mit
+`comvenio action list --json`, ob sie sichtbar ist; sonst sage es offen und führe
+zum Design-Studio. Versprich keinen Termin für die Freigabe.
+
+Lies vor dem Entwurf [`references/eventseite.md`](references/eventseite.md)
+(Gerüst, Datenanker, CSS-Regeln, Fehlermeldungen) und gehe vom geprüften
+[Beispiel](references/eventseite-beispiel.json) aus. Verbindlich:
+
+- Speichern mit `"mode":"studio"`; auf `scaffold` erst nach Vorschau und
+  ausdrücklicher Freigabe umschalten.
+- Namen und Kontaktdaten nur über freigabegesteuerte Abschnitte oder Datenanker,
+  nie als fester Text.
+- Der Vorschaulink öffnet ohne Anmeldung: nur gezielt weitergeben, nicht speichern.
 
 ## Eigene Domain
 
