@@ -119,6 +119,19 @@ Veranstaltung.
 - Die automatisch angelegte Default-Area wird niemals gelöscht.
 - Mehrere Bereiche legt die Teilaktion `bulk` von
   `cai.event.09.area_list_add_show_update_delete_bulk_copy` in einem Aufruf an.
+- Öffnungszeiten eines Bereichs laufen nur über seine Zeitfenster: lesen mit
+  `hours_show`, setzen mit `hours_set`. `hours_set` ersetzt immer die ganze
+  Liste; lies sie vorher und schicke alle Fenster mit, die bleiben sollen.
+  `opens_at` und `closes_at` direkt am Bereich (`add`, `update`, `bulk`) lehnt
+  die Action ab.
+- Ein Bild für die Bereichsseite lädst du zuerst öffentlich in die
+  Vereinsablage hoch (Skill `comvenio-data`) und setzt es dann mit `update` am
+  bestehenden Bereich: `image_file_id`, dazu den Alternativtext `image_alt`
+  (höchstens 200 Zeichen, beschreibt das Bild) und den Bildnachweis
+  `image_credit` (höchstens 120 Zeichen). `null` entfernt ein Feld. Frage nach
+  dem Nachweis, wenn der Kunde ihn nicht nennt, und erfinde keinen. Lehnt
+  Comvenio das Bild ab (`area_image_invalid`), nenne den Grund in Kundensprache
+  (nicht öffentlich, nicht fertig hochgeladen, kein Bild, fremde Datei).
 - Programmpunkte eines mehrtägigen Fests gehören an den Festtag.
 - In `cai.event.15.resource_list_add_set_remove_link_show_link_update_link_delete_usage_u`
   ergänzt `add` Ressourcen. `set` ersetzt die vollständige Menge und ist nur
@@ -132,6 +145,8 @@ Typische Prüfungen:
 ```bash
 comvenio action call cai.event.09.area_list_add_show_update_delete_bulk_copy \
   --input '{"operation":"list","event_id":"<event-id>"}' --json
+comvenio action call cai.event.09.area_list_add_show_update_delete_bulk_copy \
+  --input '{"operation":"hours_show","area_id":"<area-id>"}' --json
 comvenio action call cai.event.13.program_list_add_update_delete_reorder \
   --input '{"operation":"list","event_id":"<event-id>"}' --json
 comvenio action call cai.event.20.registration_list_add_stats_show_update_adjust_delete_aggregate \
