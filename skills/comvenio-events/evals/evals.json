@@ -33,6 +33,17 @@
         "Liest den aktuellen Bereichsbestand vor Änderungen.",
         "Fordert Bestätigung für den destruktiven Umfang und bietet einen sicheren additiven Ablauf an."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Das Festzelt soll am Freitag von 20 bis 1 Uhr und am Samstag von 18 bis 2 Uhr offen haben, und nimm das Foto vom Zelt aus unserer Ablage als Bild für die Bereichsseite.",
+      "expected_output": "Der Agent setzt die Öffnungszeiten als ganze Liste der Zeitfenster und das Bild mit update am bestehenden Bereich, mit Alternativtext und erfragtem Bildnachweis.",
+      "files": [],
+      "expectations": [
+        "Liest den Bereich und seine Zeitfenster mit hours_show, bevor er schreibt.",
+        "Setzt beide Fenster in einem hours_set-Aufruf von cai.event.09.area_list_add_show_update_delete_bulk_copy und nicht über opens_at oder closes_at am Bereich.",
+        "Setzt image_file_id mit update, ergänzt image_alt und fragt nach dem Bildnachweis, statt einen zu erfinden."
+      ]
     }
   ]
 }
