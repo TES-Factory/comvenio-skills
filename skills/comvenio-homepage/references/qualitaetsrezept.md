@@ -110,8 +110,9 @@ Aufbau vorher im Vorschau-Bild prüfen (`cai.homepage.04.screenshot` mit der
    danach `cai.homepage.04.screenshot` mit der `preview_id`.
 2. Bilder an **390, 768, 1024 und 1440 px** ansehen: Kopfzeile, Navigation, Hero,
    Sektionen, Formular.
-3. `comvenio action call cai.verify.04.homepage --input '{"operation":"preview","tabs":[<tabs>],"audit":true}' --json`;
-   Kontrastbefunde aus eingebetteten Event-Seiten getrennt nennen.
+3. Vorschau (`preview_url`) im Browser durchgehen: Links, Kontrast über Bildern,
+   nichts läuft seitlich über. Auffälligkeiten aus eingebetteten Event-Seiten
+   getrennt nennen.
 4. Nach Freigabe: Live-Stand sichern (`cai.homepage.03.show` mit
    `"operation":"public"`, `cai.club.03.settings`), `cai.club.05.design`,
    `cai.homepage.02.apply` mit `"clear_existing":true` und

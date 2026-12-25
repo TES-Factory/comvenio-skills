@@ -50,10 +50,11 @@ comvenio action call cai.data.06.upload --file ./datei.pdf \
 
 `--file` gibt es nur für `cai.data.06.upload`; Dateiname, Typ und Größe setzt
 das CLI selbst. Uploads bleiben standardmäßig privat. Prüfe nach Upload,
-Verschieben, Umbenennen oder Kontextänderung den Datensatz erneut. Für eine
-Inhaltsanalyse lädt der Agent die Datei mit `cai.data.05.download` lokal
-herunter; eine nicht
-vorhandene `analyze`-Aktion wird nicht erfunden.
+Verschieben, Umbenennen oder Kontextänderung den Datensatz erneut.
+
+Herunterladen (`cai.data.05.download`) wird noch nicht angeboten. Soll der Agent
+den Inhalt einer Datei auswerten, lädt der Nutzer sie in der Web-App herunter und
+gibt sie dem Agenten. Eine `analyze`-Aktion gibt es nicht.
 
 Ordner können erstellt, umbenannt, verschoben, geschützt, gelöscht und
 wiederhergestellt werden (`cai.data.20.folder_create` bis
@@ -76,11 +77,14 @@ behauptet. Öffentliches Schalten braucht eine eindeutige Freigabe.
 
 Papers werden über `cai.data.30.papers`, `cai.data.31.paper_show`,
 `cai.data.32.paper_add`, `cai.data.33.paper_update` und
-`cai.data.34.paper_delete` verwaltet. Mitglieder und Buchungen lassen sich mit
-`cai.data.35.export_members_bookings` (Teilaktion `members` oder `bookings`)
-als CSV oder XLSX exportieren; der Export ist kritisch und läuft über Vorschau
-und `comvenio action confirm`. Andere Exportarten werden nicht erfunden. Zeige Zielpfad und
-enthaltene Datenkategorie vor dem Export.
+`cai.data.34.paper_delete` verwaltet.
+
+Mitglieder und Buchungen als CSV oder XLSX zu exportieren
+(`cai.data.35.export_members_bookings`) wird noch nicht angeboten.
+Bis dahin liest der Agent sie mit `cai.member.01.list` und
+`cai.booking.01.list` und schreibt die Tabelle selbst in eine lokale Datei.
+Zeige vorher Zielpfad und enthaltene Datenkategorie und hole die Freigabe ein:
+Die Datei enthält Personendaten.
 
 ## Schutzregeln
 

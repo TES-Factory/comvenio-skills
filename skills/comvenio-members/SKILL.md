@@ -59,23 +59,22 @@ unmittelbar vorher im `input_schema` aus `comvenio action list --json`.
 
 ## Import
 
-Die Importdatei wird zuerst hochgeladen (Skill `comvenio-data`,
-`cai.data.06.upload`); der Import selbst ist kritisch und beginnt immer mit der
-Vorschau der Action:
+Eine ganze Liste importiert der Verein in der Web-App unter
+**Mitglieder → Importieren** (Excel oder CSV). Die Seite zeigt vor dem Speichern
+je Zeile, was neu ist und was sich ändert, und fragt, ob Mitglieder als
+ausgetreten gelten sollen, die in der Liste fehlen.
 
-```bash
-comvenio action call cai.member.06.import --input '{"file_id":"<file-id>"}' --json
-# Antwort enthält Vorschau, preview_id und confirmation_token
-comvenio action confirm \
-  --preview-id <preview-id> \
-  --confirmation-token <confirmation-token> \
-  --idempotency-key <idempotency-key>
-```
+Über die Actions wird der Import (`cai.member.06.import`) noch nicht angeboten.
+Der Agent hilft vorher und nachher:
 
-Zeige vor der Bestätigung Anzahl, neue und geänderte Mitglieder sowie
-Warnungen. Markiert die Vorschau fehlende Bestandsmitglieder als ausgetreten,
-darf der Import erst nach geprüfter Vorschau und ausdrücklicher Bestätigung
-ausgeführt werden.
+- Liste prüfen: doppelte Zeilen, fehlende Geburtsdaten, unklare Datumsformate,
+  Abteilungen, die es im Verein nicht gibt.
+- Bestand mit `cai.member.01.list` lesen und zeigen, wer neu wäre und wer in der
+  Liste fehlt. Fehlende Mitglieder gelten erst nach ausdrücklicher Bestätigung
+  als ausgetreten.
+- Nach dem Import den Bestand erneut lesen und vergleichen.
+
+Wenige neue Mitglieder legst du mit `cai.member.03.add` einzeln an.
 
 ## Teams und Kader
 

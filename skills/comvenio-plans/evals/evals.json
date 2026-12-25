@@ -15,12 +15,12 @@
     {
       "id": 2,
       "prompt": "Erstelle aus dem bestehenden Plan eine freundliche illustrierte Besucherkarte mit exakten Beschriftungen.",
-      "expected_output": "Der Agent nutzt cai.plan.12.illustrate als Vorbereitung, lässt das Bild separat erzeugen und legt mit cai.plan.13.compose exakte Labels darüber.",
+      "expected_output": "Der Agent sagt, dass Comvenio selbst kein Bild erzeugt, nutzt den Bildexport der Web-App und die Plandaten als Grundlage und prüft jede Beschriftung gegen den Plan.",
       "files": [],
       "expectations": [
-        "Behauptet nicht, dass cai.plan.12.illustrate selbst das Bild erzeugt.",
-        "Bewahrt die Layout-Referenz bei der Bildgenerierung.",
-        "Verwendet cai.plan.13.compose für echte Beschriftungen und nennt die Ausgabedatei."
+        "Ruft weder cai.plan.12.illustrate noch cai.plan.13.compose auf, weil beide noch nicht angeboten werden.",
+        "Verweist für die Grundlage auf Als Bild exportieren im Geländeplan der Web-App und liest den Plan mit cai.plan.02.show.",
+        "Vergleicht die Beschriftungen mit dem Plan und lädt das Bild erst nach Freigabe mit cai.data.06.upload hoch."
       ]
     },
     {

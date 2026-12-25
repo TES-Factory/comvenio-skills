@@ -144,23 +144,20 @@ Allergene:
 comvenio action call cai.menu.08.style \
   --input '{"menu_id":"<menu-id>","design":{"template":"modern","accentColor":"#006846"}}' --json
 comvenio action call cai.menu.03.show --input '{"menu_id":"<menu-id>"}' --json
-comvenio action call cai.verify.03.menu --input '{"menu_id":"<menu-id>"}' --json
 ```
 
-Zeige die Prüfung und hole vor einer öffentlichen Verwendung die fachliche
+Sieh dir eine öffentliche Karte im Browser an. Zeige den gelesenen Stand und hole vor einer öffentlichen Verwendung die fachliche
 Bestätigung für Preise und Allergenangaben ein. Der Agent ersetzt keine
 lebensmittelrechtliche Prüfung durch den Verein.
 
 ## Einkaufslisten
 
-Lege eine Einkaufsliste für den passenden Kontext an oder generiere sie aus
-vorhandenen Rezepten beziehungsweise einer Karte:
+Lege eine Einkaufsliste für den passenden Kontext an (`cai.shopping.07.create`)
+und trage die Positionen einzeln ein (`cai.shopping.10.item_add`). Eine Liste aus
+einem Rezept oder einer ganzen Karte erstellt der Verein in der Web-App am Rezept
+oder an der Karte; über Actions wird das noch nicht angeboten. Danach:
 
 ```bash
-comvenio action call cai.shopping.14.generate_from_recipe \
-  --input '{"recipe_id":"<recipe-id>","portions":<anzahl>,"name":"<name>"}' --json
-comvenio action call cai.shopping.15.generate_from_menu \
-  --input '{"menu_id":"<menu-id>","name":"<name>"}' --json
 comvenio action call cai.shopping.06.show \
   --input '{"operation":"show","shopping_list_id":"<shopping-list-id>"}' --json
 ```

@@ -67,7 +67,7 @@ Veröffentliche erst, wenn Inhalt, Sichtbarkeit und Zeitpunkt stimmen. Die
 Veröffentlichung ist kritisch und läuft über Vorschau und Freigabe:
 
 ```bash
-comvenio action call cai.verify.02.event --input '{"event_id":"<event-id>"}' --json
+comvenio action call cai.event.02.show --input '{"event_id":"<event-id>"}' --json
 comvenio action call cai.event.05.publish \
   --input '{"event_id":"<event-id>","make_public":true}' --json
 comvenio action confirm \
@@ -185,8 +185,8 @@ Schreibende Befehle werden bei unklarem Ausgang nicht blind wiederholt.
 
 ## Abschluss
 
-Lies die Veranstaltung erneut und nutze bei öffentlichen Events
-`cai.verify.02.event` mit `{"event_id":"<event-id>"}`. Berichte:
+Lies die Veranstaltung erneut und sieh dir die Seite einer öffentlichen
+Veranstaltung im Browser an, in Handy- und Desktopbreite. Berichte:
 
 - welche Veranstaltung oder Serie angelegt beziehungsweise geändert wurde,
 - welche Termine und Sichtbarkeit gelten,

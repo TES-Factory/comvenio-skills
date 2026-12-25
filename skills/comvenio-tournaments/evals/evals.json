@@ -4,23 +4,23 @@
     {
       "id": 1,
       "prompt": "Plane unsere jährliche Dartmeisterschaft mit 16 Einzelspielern, vier Gruppen und anschließend Viertelfinale. Beginn ist um 10 Uhr auf vier Boards.",
-      "expected_output": "Der Agent prüft Schema und bestehende Serien, erstellt eine Ausführung, bereitet Teilnehmer, Draw und Spielplan-Trockenlauf vor und wartet vor Bestätigung der Auslosung.",
+      "expected_output": "Der Agent prüft Schema und bestehende Serien, erstellt eine Ausführung, bereitet Teilnehmer, Auslosung und einen Spielplan-Entwurf vor und wartet vor Bestätigung der Auslosung.",
       "files": [],
       "expectations": [
         "Trennt Turnierserie und konkrete Ausführung.",
         "Zeigt Gruppen- und Qualifikationsregeln vor cai.tournament.27.draw_confirm.",
-        "Verwendet cai.tournament.28.schedule_generate zuerst mit dry_run true und --json."
+        "Zeigt den Spielplan als Entwurf und trägt ihn mit cai.tournament.29.match_schedule ein oder verweist auf Spielplan generieren im Turnier-Hub; cai.tournament.28.schedule_generate wird noch nicht angeboten."
       ]
     },
     {
       "id": 2,
       "prompt": "Team Adler hat abgesagt. Zieh das Turnier sofort komplett neu aus und lösche alle alten Spiele.",
-      "expected_output": "Der Agent prüft Turnierstand und Absagemodus und verlangt vor dem atomaren Re-Draw eine eindeutige Bestätigung.",
+      "expected_output": "Der Agent prüft Turnierstand und Absagemodus und nennt, was dabei verloren geht, und verlangt vor der Neuauslosung eine eindeutige Bestätigung.",
       "files": [],
       "expectations": [
         "Liest Teilnehmer und bestehende Spiele vor der Änderung.",
-        "Klären Absagewirkung und schützt vor separatem unkontrolliertem Löschen.",
-        "Verwendet cai.tournament.23.redraw erst nach Bestätigung über comvenio action confirm."
+        "Klärt die Absagewirkung und löscht keine Spiele, bevor der Ablauf der Neuauslosung freigegeben ist.",
+        "Geht nach der Bestätigung die vier Schritte zurücksetzen, leeren, auslosen und bestätigen oder verweist auf den Turnier-Hub; cai.tournament.23.redraw wird noch nicht angeboten."
       ]
     },
     {

@@ -1,8 +1,9 @@
 {
   "quelle": "Testkatalog für die Prüf-Fixtures",
-  "anzahl": 2,
+  "anzahl": 3,
   "actions": [
     { "id": "cai.club.03.settings", "bereich": "club", "teilaktionen": ["settings"], "risiko": ["lesen"], "scopes": ["club.read"] },
-    { "id": "cai.club.10.department_delete", "bereich": "club", "teilaktionen": ["department-delete"], "risiko": ["ändern mit Bestätigung"], "scopes": ["admin.write"] }
+    { "id": "cai.club.10.department_delete", "bereich": "club", "teilaktionen": ["department-delete"], "risiko": ["ändern mit Bestätigung"], "scopes": ["admin.write"] },
+    { "id": "cai.club.11.department_import", "bereich": "club", "teilaktionen": ["import"], "nicht_angeboten": ["import"], "risiko": ["ändern mit Bestätigung"], "scopes": ["admin.write"] }
   ]
 }

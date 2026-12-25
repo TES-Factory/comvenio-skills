@@ -4,11 +4,11 @@
     {
       "id": 1,
       "prompt": "Baue für unseren Schützenverein eine moderne öffentliche Website mit Start, Verein, Termine und Kontakt. Vereinsfarben sind dunkelgrün und gold. Zeig sie mir zuerst.",
-      "expected_output": "Der Agent liest Schema und Bestand, komponiert Inhalt und Design, erzeugt Vorschau und Audit und wartet vor Live-Anwendung auf Freigabe.",
+      "expected_output": "Der Agent liest Schema und Bestand, komponiert Inhalt und Design, erzeugt Vorschau und Bilder in beiden Breiten und wartet vor Live-Anwendung auf Freigabe.",
       "files": [],
       "expectations": [
         "Lädt Homepage- und Design-Schema sowie den aktuellen öffentlichen Bestand.",
-        "Verwendet cai.homepage.01.preview und cai.verify.04.homepage mit audit und --json.",
+        "Verwendet cai.homepage.01.preview und cai.homepage.04.screenshot mit --json und sieht sich die Bilder an.",
         "Wendet weder Inhalte noch Design vor der menschlichen Freigabe live an."
       ]
     },
@@ -31,7 +31,7 @@
       "expectations": [
         "Verweist auf Club-Hub → Design → Öffentliche Website → Domainverwaltung.",
         "Fordert den Kunden nicht zu manuellen Cloudflare-Arbeiten oder zur Herausgabe von Zugangsdaten auf.",
-        "Verwendet cai.verify.01.url erst, nachdem Comvenio den Status Aktiv zeigt."
+        "Prüft die Domain im Browser erst, nachdem Comvenio den Status Aktiv zeigt."
       ]
     },
     {

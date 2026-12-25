@@ -12,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const scriptsRoot = path.dirname(fileURLToPath(import.meta.url));
 const fixturesRoot = path.join(scriptsRoot, "fixtures");
@@ -119,6 +120,19 @@ const cases = [
   },
 ];
 
+// The basis catalog marks cai.club.11.department_import as not offered.
+cases.push({
+  name: "Nicht angebotene Action nur mit Hinweis",
+  prepare: (root) => copyCase("tc-12-nicht-angeboten", root),
+  exitCode: 1,
+  expect: [
+    `${skillFile}:13 action-nicht-angeboten cai.club.11.department_import`,
+    `${evalFile}:4 action-nicht-angeboten cai.club.11.department_import`,
+    `${skillFile}:18 hinweis-ueberholt cai.club.03.settings`,
+  ],
+  reject: [`${skillFile}:17 `, `${evalFile}:5 `, "nicht-angeboten cai.club.03.settings"],
+});
+
 // Sync cases: exit code, expected output, and whether (and with which action
 // ids) the catalog was written.
 const syncCases = [
@@ -142,6 +156,21 @@ const syncCases = [
     exitCode: 0,
     expect: [],
     written: ["cai.club.03.settings", "cai.club.10.department_delete"],
+  },
+  {
+    name: "Nicht angebotene Actions und Teilaktionen kommen gekennzeichnet in den Katalog",
+    caseName: "sync-nicht-angeboten",
+    exitCode: 0,
+    expect: [],
+    written: ["cai.club.03.settings", "cai.club.10.department_delete", "cai.club.11.department_import"],
+    closed: { "cai.club.11.department_import": ["check", "import"], "cai.club.10.department_delete": ["restore"] },
+  },
+  {
+    name: "Hinweis auf eine Teilaktion, die es nicht gibt",
+    caseName: "sync-nicht-angeboten-unbekannt",
+    exitCode: 2,
+    expect: ["docs/verein.md: cai.club.10.department_delete hat keine Teilaktion purge"],
+    written: null,
   },
   {
     name: "K1-4 Themenartikel ohne generierten Abschnitt",
@@ -224,9 +253,14 @@ for (const testCase of syncCases) {
       }
       continue;
     }
-    const ids = fs.existsSync(outFile)
-      ? JSON.parse(fs.readFileSync(outFile, "utf8")).actions.map((action) => action.id)
-      : [];
+    const written = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, "utf8")).actions : [];
+    const ids = written.map((action) => action.id);
+    const closed = Object.fromEntries(
+      written.filter((action) => action.nicht_angeboten).map((action) => [action.id, action.nicht_angeboten]),
+    );
+    if (!isDeepStrictEqual(closed, testCase.closed ?? {})) {
+      failures.push(`${testCase.name}: nicht angeboten ist ${JSON.stringify(closed)}`);
+    }
     for (const id of testCase.written) {
       if (!ids.includes(id)) {
         failures.push(`${testCase.name}: Katalog enthält ${id} nicht`);

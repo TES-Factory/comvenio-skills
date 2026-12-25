@@ -86,6 +86,6 @@ Block; bereits erfolgreiche andere Blöcke werden transparent genannt.
 
 ## Abschluss
 
-Lies Event und betroffene Fachlisten erneut und verwende
-`comvenio action call cai.verify.02.event --input '{"event_id":"<event-id>"}' --json`. Melde erledigte, geprüfte und offene
-Punkte als Einsatzübersicht.
+Lies Event und betroffene Fachlisten erneut und sieh dir eine öffentliche
+Veranstaltungsseite im Browser an. Melde erledigte, geprüfte und offene Punkte
+als Einsatzübersicht.

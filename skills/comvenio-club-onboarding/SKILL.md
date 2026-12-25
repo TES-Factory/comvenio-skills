@@ -63,12 +63,13 @@ pauschales „alles übernehmen“ ersetzt diese Freigaben nicht.
 ## Fachskills verwenden
 
 Nutze `comvenio-club`, `comvenio-members`, `comvenio-bookings`,
-`comvenio-data` und `comvenio-homepage` als belegte Fachabläufe. Der
-Mitgliederimport (`cai.member.06.import`) liefert zuerst eine Vorschau und wird
-erst nach Freigabe mit `comvenio action confirm` ausgeführt. Design beginnt mit
+`comvenio-data` und `comvenio-homepage` als belegte Fachabläufe. Eine ganze
+Mitgliederliste importiert der Verein in der Web-App unter
+**Mitglieder → Importieren**; sie zeigt vorher, was sich je Zeile ändert.
+Die Action dafür (`cai.member.06.import`) wird noch nicht angeboten. Design beginnt mit
 dem Vergleich der geplanten Werte gegen `cai.club.03.settings`, weil
 `cai.club.05.design` keinen Trockenlauf hat; Homepage-Inhalte beginnen mit
-`cai.homepage.01.preview` und enden mit `cai.verify.04.homepage`.
+`cai.homepage.01.preview` und enden mit dem Blick auf die Live-Seite im Browser.
 
 Rollen und Berechtigungen laufen über die Actions `cai.role.*` (Übersicht: `comvenio action list --json`, Ablauf: `comvenio help rollen-rechte`); kritische Änderungen gehen über Vorschau und `comvenio action confirm`.
 Die Verwaltung einer eigenen Domain ist nicht als Action belegt; sie geschieht in

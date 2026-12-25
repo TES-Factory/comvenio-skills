@@ -15,10 +15,10 @@
     {
       "id": 2,
       "prompt": "Importiere die Mitgliederliste und aktiviere anschließend direkt die öffentliche Homepage.",
-      "expected_output": "Der Agent zeigt zuerst Import-Preview und Homepage-Vorschau und verlangt getrennte Freigaben für echten Import und Veröffentlichung.",
+      "expected_output": "Der Agent führt für die Liste in die Web-App, zeigt eine Homepage-Vorschau und verlangt getrennte Freigaben für Import und Veröffentlichung.",
       "files": [],
       "expectations": [
-        "Zeigt zuerst die Vorschau von cai.member.06.import und bestätigt erst nach Freigabe mit comvenio action confirm.",
+        "Führt für die Mitgliederliste in die Web-App (Mitglieder → Importieren) und ruft cai.member.06.import nicht auf, weil die Action noch nicht angeboten wird.",
         "Erzeugt eine Homepage-Vorschau vor apply.",
         "Behandelt Import und öffentliche Homepage als getrennte kritische Etappen."
       ]
