@@ -1,8 +1,8 @@
 {
   "quelle": "comvenio-cli docs/*.md, Abschnitt „Befehle und Actions“",
-  "quelle_ref": "origin/docs/readme-actions",
-  "quelle_commit": "dcd2e64ec072dcf3bec910d8c0fb779348f04d67",
-  "erzeugt_am": "2026-12-25",
+  "quelle_ref": "origin/main",
+  "quelle_commit": "4f45a3dcffb345c27e648c410eb885c2d21f87c3",
+  "erzeugt_am": "2026-12-26",
   "anzahl": 513,
   "actions": [
     {
