@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "Finde den letzten Sponsorenvertrag, lade ihn herunter und fasse ihn zusammen.",
-      "expected_output": "Der Agent sucht im passenden Kontext, lädt die gefundene Datei lokal herunter und fasst sie ohne unnötige Offenlegung zusammen.",
+      "expected_output": "Der Agent findet die Datei im passenden Kontext, sagt, dass er sie nicht selbst herunterladen kann, und fasst sie zusammen, sobald der Nutzer sie ihm gibt.",
       "files": [],
       "expectations": [
         "Prüft Club und fachlichen Ablagekontext.",
-        "Verwendet cai.data.18.search oder cai.data.01.list, cai.data.02.show und cai.data.05.download mit --json.",
-        "Gibt keine vertraulichen Rohdaten oder URLs unnötig aus."
+        "Verwendet cai.data.18.search oder cai.data.01.list und cai.data.02.show mit --json.",
+        "Bittet um die in der Web-App heruntergeladene Datei, weil cai.data.05.download noch nicht angeboten wird, und gibt keine vertraulichen Rohdaten oder URLs unnötig aus."
       ]
     },
     {

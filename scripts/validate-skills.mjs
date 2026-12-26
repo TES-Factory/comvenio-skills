@@ -49,14 +49,30 @@ const LEGACY_COMMANDS = new Set([
 // A comvenio command: program name, command and optional subcommand.
 const COMMAND_PATTERN = /(?<![\w-])comvenio\s+([a-z][a-z-]*)(?:\s+([a-z][a-z-]*))?/;
 
+const ACTION_ID = /(?<![\w.])cai\.[a-z][a-z0-9-]*(?:\.[a-z0-9_-]+)+/g;
+
+// Said in the same line (JSON: in the same string), it tells the reader that the
+// named action cannot be called yet.
+const NOT_OFFERED_LABEL = /noch nicht angeboten/i;
+
 // A missing or unreadable catalog is a tool failure (exit 2), never a green run.
 let knownActions;
+let closedActions;
+let partlyClosedActions;
 try {
   const catalog = JSON.parse(fs.readFileSync(catalogFile, "utf8"));
   if (!Array.isArray(catalog.actions) || catalog.actions.length === 0) {
     throw new Error("keine Actions im Katalog");
   }
   knownActions = new Set(catalog.actions.map((action) => action.id));
+  closedActions = new Set(
+    catalog.actions
+      .filter((action) => action.teilaktionen?.every((operation) => action.nicht_angeboten?.includes(operation)))
+      .map((action) => action.id),
+  );
+  partlyClosedActions = new Set(
+    catalog.actions.filter((action) => action.nicht_angeboten?.length > 0).map((action) => action.id),
+  );
 } catch (error) {
   console.error(`Werkzeugfehler: Action-Katalog ${catalogFile} fehlt oder ist unlesbar (${error.message}).`);
   console.error("Katalog erneuern: node scripts/sync-action-catalog.mjs <pfad-zu-comvenio-cli> --ref origin/main");
@@ -255,10 +271,26 @@ function checkCommands(skill, file, text) {
     for (const match of segment.text.matchAll(/--device-token|\bcvn_[A-Za-z0-9_]*|\bdevice[- _]?token\b/gi)) {
       report(lineAt(match.index), "geraetetoken", match[0]);
     }
-    for (const match of segment.text.matchAll(/(?<![\w.])cai\.[a-z][a-z0-9-]*(?:\.[a-z0-9_-]+)+/g)) {
+    // The other way round: the note stands although every action of the line is offered by now.
+    let position = 0;
+    for (const line of segment.text.split("\n")) {
+      const ids = [...line.matchAll(ACTION_ID)].map((match) => match[0].replace(/[.-]+$/, ""));
+      if (ids.length > 0 && NOT_OFFERED_LABEL.test(line) && !ids.some((id) => partlyClosedActions.has(id))) {
+        report(lineAt(position), "hinweis-ueberholt", ids.join(", "));
+      }
+      position += line.length + 1;
+    }
+    for (const match of segment.text.matchAll(ACTION_ID)) {
       const id = match[0].replace(/[.-]+$/, "");
       if (!knownActions.has(id)) {
         report(lineAt(match.index), "action-unbekannt", id);
+      } else if (closedActions.has(id)) {
+        // No skill may send the agent to an action the connector does not offer.
+        const start = segment.text.lastIndexOf("\n", match.index) + 1;
+        const end = segment.text.indexOf("\n", match.index);
+        if (!NOT_OFFERED_LABEL.test(segment.text.slice(start, end < 0 ? undefined : end))) {
+          report(lineAt(match.index), "action-nicht-angeboten", id);
+        }
       }
     }
   }

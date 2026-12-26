@@ -107,34 +107,38 @@ comvenio action confirm \
   --idempotency-key <idempotency-key>
 ```
 
-`cai.tournament.27.draw_confirm` ergänzt materialisierte Spiele. Für eine
-vollständige Neuauslosung ist der vorgesehene Workflow:
+`cai.tournament.27.draw_confirm` ergänzt materialisierte Spiele. Neu auslosen in
+einem Schritt geht in der Web-App im Turnier-Hub; die Action dafür
+(`cai.tournament.23.redraw`) wird noch nicht angeboten. Über Actions sind es vier
+Schritte, in dieser Reihenfolge:
 
-```bash
-comvenio action call cai.tournament.23.redraw \
-  --input '{"tournament_id":"<tournament-id>","draw_plan":{"strategy":"seeded"}}' --json
-comvenio action confirm \
-  --preview-id <preview-id> \
-  --confirmation-token <confirmation-token> \
-  --idempotency-key <idempotency-key>
-```
+1. Turnier zurücksetzen: `cai.tournament.22.reset` (kritisch; lehnt ein beendetes
+   oder archiviertes Turnier ab, dann hier aufhören)
+2. Spiele leeren: `cai.tournament.21.matches_clear` (kritisch)
+3. auslosen: `cai.tournament.26.draw`
+4. Auslosung bestätigen: `cai.tournament.27.draw_confirm` (kritisch)
 
-Ein Re-Draw verändert den bestehenden Spielplan weitreichend und benötigt immer
-eine eindeutige Bestätigung.
+Das löscht alle Spiele samt eingetragenen Ergebnissen. Zeige vorher, was verloren
+geht, und hole eine eindeutige Bestätigung ein. Bricht die Kette ab, nenne den
+Stand und den nächsten Schritt.
 
 ## Spielplan
 
-Erzeuge zuerst einen Trockenlauf:
+Den ganzen Spielplan erzeugt die Turnierleitung in der Web-App im Turnier-Hub mit
+**Spielplan generieren**; sie zeigt vorher einen Entwurf. Die Action dafür
+(`cai.tournament.28.schedule_generate`) wird noch nicht angeboten.
+
+Über Actions setzt du die Zeiten Spiel für Spiel:
 
 ```bash
-comvenio action call cai.tournament.28.schedule_generate \
-  --input '{"tournament_id":"<tournament-id>","match_minutes":<minuten>,"break_minutes":<minuten>,"field_count":<anzahl>,"first_kickoff":"<iso>","dry_run":true}' --json
+comvenio action call cai.tournament.20.matches --input '{"tournament_id":"<tournament-id>"}' --json
+comvenio action call cai.tournament.29.match_schedule \
+  --input '{"match_id":"<match-id>","starts_at":"<iso>","ends_at":"<iso>","location":"<feld>"}' --json
 ```
 
-Prüfe Überschneidungen, Pausen, Felder und Endzeit. Wende den Plan erst danach
-mit `"dry_run":false` an; die Action läuft über Vorschau und
-`comvenio action confirm`. Einzelne Spiele terminiert
-`cai.tournament.29.match_schedule` gezielt.
+Rechne den Plan vorher aus und zeige ihn als Tabelle: Überschneidungen, Pausen,
+Felder und Endzeit. Trage ihn erst nach Freigabe ein und lies die Spiele danach
+erneut.
 
 ## Ergebnisse
 
@@ -155,19 +159,19 @@ Gewinner und vorhandener Teilstand fachlich geklärt sein.
 ## Vorschau und Prüfung
 
 ```bash
-comvenio action call cai.tournament.25.preview --input '{"tournament_id":"<tournament-id>"}' --json
+comvenio action call cai.tournament.20.matches --input '{"tournament_id":"<tournament-id>"}' --json
 comvenio action call cai.tournament.24.standings --input '{"tournament_id":"<tournament-id>"}' --json
 ```
 
-Zeige dem Nutzer vor Start beziehungsweise Veröffentlichung die Vorschau von
-Teilnehmern, Gruppen und Spielplan.
+Zeige dem Nutzer vor Start beziehungsweise Veröffentlichung Teilnehmer, Gruppen
+und Spielplan als Übersicht aus diesen Daten.
 
 ## Schutzregeln
 
 Eine ausdrückliche Bestätigung ist erforderlich, sofern nicht bereits eindeutig
 beauftragt, vor:
 
-- `cai.tournament.27.draw_confirm` und insbesondere `cai.tournament.23.redraw`,
+- `cai.tournament.27.draw_confirm` und insbesondere einer Neuauslosung,
 - `cai.tournament.22.reset`, `cai.tournament.21.matches_clear` oder Löschen
   eines Spiels,
 - Entfernen oder Zurückziehen eines Teilnehmers,

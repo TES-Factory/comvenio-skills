@@ -28,6 +28,9 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 
 const GEN_START = "<!-- gen:docs befehle -->";
 const GEN_END = "<!-- /gen:docs -->";
+// Trailing note of an action line: nobody can call the action yet, or only the
+// operations named in front of the note are missing.
+const NOT_OFFERED = /\s+·\s+((?:`[^`]+`(?:,\s*)?)*)\s*\*\*noch nicht angeboten\*\*\s*$/;
 const RISK_LABELS = ["ändern mit Bestätigung", "ändern", "lesen"];
 
 function fail(message) {
@@ -132,7 +135,8 @@ for (const name of listArticles().sort()) {
         // The hint "Felder und Werte: `comvenio action call cai.schema.02…`" (CLI docs since
         // 58b7c1a) points to the schema action of the topic; it is no action line of its own.
         if (/^\s*[-*]\s+(Felder und Werte|Fields and values):/.test(line)) return;
-        const entry = line.match(/^\s*[-*]\s+`(cai\.[^`]+)`\s+—\s+(.+?)\s+\((.+?)\)(?:\s+·\s+Scopes:\s+(.+?))?\s*$/);
+        const note = line.match(NOT_OFFERED);
+        const entry = (note ? line.slice(0, note.index) : line).match(/^\s*[-*]\s+`(cai\.[^`]+)`\s+—\s+(.+?)\s+\((.+?)\)(?:\s+·\s+Scopes:\s+(.+?))?\s*$/);
         if (!entry) {
           // A line that names an action but does not parse would silently drop
           // that action from the catalog.
@@ -148,10 +152,18 @@ for (const name of listArticles().sort()) {
           problems.push(`docs/${name}: unbekannte Risikoangabe „${riskText}“ bei ${id}.`);
           return;
         }
+        const operations = operationText.split(/,\s*/);
+        const missing = note ? [...note[1].matchAll(/`([^`]+)`/g)].map((match) => match[1]) : [];
+        const unknown = missing.filter((operation) => !operations.includes(operation));
+        if (unknown.length > 0) {
+          problems.push(`docs/${name}: ${id} hat keine Teilaktion ${unknown.join(", ")}.`);
+          return;
+        }
         actions.set(id, {
           id,
           bereich: area,
-          teilaktionen: operationText.split(/,\s*/),
+          teilaktionen: operations,
+          ...(note ? { nicht_angeboten: missing.length > 0 ? missing : operations } : {}),
           risiko: risks,
           scopes: scopeText ? [...scopeText.matchAll(/`([^`]+)`/g)].map((match) => match[1]) : [],
           artikel: `docs/${name}`,

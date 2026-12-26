@@ -59,15 +59,17 @@ Festtage eine Bestätigung.
 
 ## Export und Illustration
 
-`cai.plan.11.export` erzeugt eine Darstellung als PNG oder PDF.
-`cai.plan.12.illustrate` erzeugt Layout-Referenz, Strukturdaten und Prompt, aber
-kein fertiges Bild. Ein Bildmodell erstellt die Illustration außerhalb von
-Comvenio; nach dem Upload (`cai.data.06.upload`) legt `cai.plan.13.compose` mit
-der `illustration_file_id` die echten Beschriftungen deterministisch darüber.
+Den Plan als Bild exportiert der Verein in der Web-App im Geländeplan mit
+**Als Bild exportieren**. Über Actions geht das noch nicht:
 
-Export, Illustration und Komposition sind kritisch und laufen über Vorschau und
-`comvenio action confirm`. Nenne die erzeugten Dateien. Erfinde keine
-serverseitige Bildgenerierung.
+- `cai.plan.11.export` (Plan als PNG oder PDF): noch nicht angeboten.
+- `cai.plan.12.illustrate` (Vorlage für ein Bildmodell): noch nicht angeboten.
+- `cai.plan.13.compose` (echte Beschriftungen über ein Bild legen): noch nicht angeboten.
+
+Eine illustrierte Besucherkarte entsteht deshalb außerhalb von Comvenio: Grundlage
+sind das exportierte Bild und die Namen und Maße aus `cai.plan.02.show`. Das
+fertige Bild lädst du mit `cai.data.06.upload` hoch. Prüfe jede Beschriftung gegen
+den Plan, bevor du es zeigst; ein Bildmodell schreibt Namen gern falsch.
 
 ## Schutzregeln
 

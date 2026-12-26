@@ -102,16 +102,19 @@ comvenio action call cai.homepage.01.preview \
 # Antwort enthält preview_id
 comvenio action call cai.homepage.04.screenshot \
   --input '{"preview_id":"<preview-id>","viewports":["mobile","desktop"]}' --json
-comvenio action call cai.verify.04.homepage \
-  --input '{"operation":"preview","tabs":[<tabs>],"viewports":["mobile","desktop"],"audit":true}' --json
 ```
+
+Sieh dir die Bilder selbst an: Nichts läuft seitlich über, kein Hauptbereich ist
+leer, Text ist auch über Bildern lesbar, Kopfzeile, Navigation und Rechtsfußzeile
+sind da. Links öffnest du in der Vorschau (`preview_url`). Eine automatische
+Prüfung gibt es nicht.
 
 Die Vorschau rendert nur die übergebenen `tabs` mit dem aktuell gespeicherten
 Design; ein neues Design wird erst nach seiner Freigabe angewendet.
 
-Zeige dem Nutzer die Vorschau und fasse Findings verständlich zusammen.
-Korrigiere Entwurf oder Design und wiederhole die Prüfung. Ein technisch
-erfolgreicher Verifier ersetzt nicht die geschmackliche Freigabe.
+Zeige dem Nutzer die Vorschau und fasse zusammen, was dir aufgefallen ist.
+Korrigiere Entwurf oder Design und sieh dir die Bilder erneut an. Deine Prüfung
+ersetzt nicht die geschmackliche Freigabe.
 
 ### 5. Anwenden
 
@@ -144,12 +147,13 @@ Verwende `"clear_existing": true` nur bei ausdrücklich bestätigtem Vollersatz.
 
 ```bash
 comvenio action call cai.homepage.03.show --input '{"operation":"public"}' --json
-comvenio action call cai.verify.04.homepage \
-  --input '{"operation":"live","viewports":["mobile","desktop"],"audit":true}' --json
 ```
 
-Melde dem Nutzer Seitenstruktur, Designstand und Prüfergebnis. Zeige vorhandene
-Screenshots oder den Bericht, ohne interne Kennungen auszubreiten.
+Öffne danach die Live-Seite im Browser, in Handy- und Desktopbreite, und
+vergleiche sie mit der freigegebenen Vorschau. Kannst du keinen Browser
+bedienen, bitte den Nutzer darum und sag, worauf er achten soll. Melde
+Seitenstruktur, Designstand und was du geprüft hast, ohne interne Kennungen
+auszubreiten.
 
 ## Qualitätsregeln
 
@@ -180,15 +184,9 @@ Eigene Domains stehen in Premium und Enterprise zur Verfügung. Der Kunde muss
 nichts direkt in Cloudflare oder einer Comvenio-Infrastrukturverwaltung
 eintragen. Frage niemals nach dem Passwort des Domain-Anbieters.
 
-Erst bei Status **Aktiv** prüfst du die echte Domain:
-
-```bash
-comvenio action call cai.verify.01.url \
-  --input '{"target_url":"https://www.mein-verein.de"}' --json
-```
-
-`cai.verify.04.homepage` prüft die verwaltete Standardadresse oder einen
-Entwurf; für eine kundeneigene Domain ist `cai.verify.01.url` richtig.
+Erst bei Status **Aktiv** prüfst du die echte Domain: Öffne sie mit `https://`
+im Browser und sieh nach, ob sie ohne Warnung lädt und den Verein zeigt. Vorher
+sagt ein Fehler noch nichts aus.
 
 ## Schutzregeln
 

@@ -35,6 +35,12 @@ dokumentiert. Die Einträge folgen
 
 ### Changed
 
+- 21 Actions, die der Connector noch nicht anbietet (etwa `cai.verify.*`,
+  `cai.member.06.import`, `cai.data.05.download`), standen in elf Skills als
+  Schritt; ein Aufruf endete mit `ACTION_NOT_LISTED`. Die Skills nennen jetzt den
+  Weg, den es gibt: eine andere Action, die Web-App oder den Blick in den Browser.
+  Der Katalog kennzeichnet sie mit `nicht_angeboten`, und die Prüfung meldet
+  einen Skill, der eine davon als Schritt nennt.
 - Alle 18 Skills arbeiten nur noch über `comvenio login`, `comvenio whoami` und
   `comvenio action list|call|confirm`. Jeder frühere Domänenbefehl ist durch die
   gleichwertige Action ersetzt, Teilaktionen laufen über `"operation"`,

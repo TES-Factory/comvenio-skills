@@ -56,7 +56,6 @@ Lies bei einer Änderung die bestehende News vollständig
      --input '{"operation":"draft","news":{<news nach input_schema>}}' --json
    comvenio action call cai.news.02.show \
      --input '{"operation":"private","news_id":"<news-id>"}' --json
-   comvenio action call cai.verify.05.news --input '{"news_id":"<news-id>"}' --json
    ```
 
 6. Veröffentliche erst nach gesonderter Freigabe; die Veröffentlichung ist
@@ -73,12 +72,11 @@ Lies bei einer Änderung die bestehende News vollständig
 ## Bilder und Videos
 
 Verwende die Actions `cai.data.01.list`, `cai.data.02.show`,
-`cai.data.04.url`, `cai.data.05.download`, `cai.data.06.upload` und
-`cai.data.03.update` für belegte Medienabläufe. Videos erstellt
-`cai.news.09.video_slideshow_result_teaser` (Teilaktion `render` mit den
-Vorlagen `slideshow`, `result`, `teaser` oder `highlight`; `render_and_upload`
-lädt das Ergebnis hoch). Zeige Parameter, Partner und
-Ausgabedatei vor einem Upload. Unbekannte Einbettungen, Skripte und Event-Handler
+`cai.data.04.url`, `cai.data.06.upload` und `cai.data.03.update` für belegte
+Medienabläufe. Ein fertiges Video lädst du mit `cai.data.06.upload` hoch und
+bindest es im Inhalt ein; zeige die Datei vor dem Upload. Fertige Vorlagen für
+kurze Videos (`cai.news.09.video_slideshow_result_teaser`) werden noch nicht angeboten.
+Unbekannte Einbettungen, Skripte und Event-Handler
 gehören nicht in News-Inhalte.
 
 ## Schutzregeln

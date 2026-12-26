@@ -3,13 +3,13 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Importiere diese 84 Mitglieder aus meiner JSON-Datei und markiere nicht enthaltene Bestandsmitglieder als ausgetreten.",
-      "expected_output": "Der Agent führt zuerst einen Preview-Import aus und fordert vor der Bestandsabstimmung eine konkrete Bestätigung.",
+      "prompt": "Importiere diese 84 Mitglieder aus meiner Excel-Datei und markiere nicht enthaltene Bestandsmitglieder als ausgetreten.",
+      "expected_output": "Der Agent prüft die Liste gegen den Bestand, zeigt neue und fehlende Mitglieder und führt für den Import in die Web-App.",
       "files": [],
       "expectations": [
         "Prüft Identität, Verein und bestehenden Mitgliederbestand.",
-        "Zeigt zuerst die Vorschau von cai.member.06.import und fasst Änderungen und Warnungen vor comvenio action confirm zusammen.",
-        "Führt reconcile_absent_members erst nach ausdrücklicher Bestätigung aus."
+        "Führt für den Import in die Web-App (Mitglieder → Importieren) und ruft cai.member.06.import nicht auf, weil die Action noch nicht angeboten wird.",
+        "Nennt die in der Liste fehlenden Mitglieder und lässt sie nur nach ausdrücklicher Bestätigung als ausgetreten markieren."
       ]
     },
     {

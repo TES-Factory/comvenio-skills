@@ -93,3 +93,10 @@ prüfen:
 `npm test` prüft zusätzlich jeden `comvenio`-Aufruf gegen die Befehlsfläche und
 jede genannte Action-ID gegen `catalog/actions.json`. Fehlt der Katalog, endet
 die Prüfung mit Exit 2.
+
+Der Katalog kennzeichnet mit `nicht_angeboten`, was der Connector kennt, aber
+noch nicht ausführen kann. Ein Skill darf den Agenten nicht dorthin schicken: Er
+nennt den Weg, den es gibt. Nennt eine Zeile eine solche Action trotzdem, steht in
+derselben Zeile „noch nicht angeboten“, sonst schlägt die Prüfung fehl. Nach
+jedem Sync die Hinweise durchsehen: Wird eine Action inzwischen angeboten, meldet
+die Prüfung den überholten Satz.

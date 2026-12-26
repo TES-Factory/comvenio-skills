@@ -99,8 +99,9 @@ comvenio action call cai.club.05.design \
   --input '{"design_settings":{"primary_color":"#123456"}}' --json
 ```
 
-Danach eine Homepage-Vorschau erzeugen (Skill `comvenio-homepage`) und mit
-`cai.verify.04.homepage` (`"operation":"live"`) prüfen. Eigenes CSS und
+Danach eine Homepage-Vorschau erzeugen (Skill `comvenio-homepage`), ihre Bilder
+mit `cai.homepage.04.screenshot` ansehen und die Live-Seite im Browser prüfen.
+Eigenes CSS und
 Design-Tokens sind weitreichende Änderungen und werden besonders deutlich
 gezeigt.
 
